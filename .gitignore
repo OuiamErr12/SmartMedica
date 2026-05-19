@@ -1,0 +1,44 @@
+# Virtual environments (Python)
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node modules & frontend builds
+node_modules/
+frontend/node_modules/
+mcp_server/node_modules/
+dist/
+frontend/dist/
+.svelte-kit/
+.next/
+
+# Local Environment Variables & API Keys
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# SQLite / Database checkpointers
+*.sqlite
+*.db

@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  background: #FAF7F5;
+}
+
+@layer base {
+  body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    @apply antialiased min-h-screen;
+    background: linear-gradient(135deg, rgba(250, 247, 245, 0.75) 0%, rgba(245, 235, 235, 0.7) 100%), url('/bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #3D3434;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    @apply tracking-tight font-black;
+    color: #2D2424;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 
+      0 10px 30px rgba(74, 62, 62, 0.03),
+      0 1px 3px rgba(226, 164, 164, 0.1);
+    @apply rounded-[1.5rem] transition-all duration-1000;
+  }
+
+  .med-panel {
+    @apply glass-card p-12 md:p-16 relative overflow-hidden;
+    /* Academic Double Border Effect */
+    &::after {
+      content: '';
+      @apply absolute inset-4 border border-rose-100/30 rounded-[1rem] pointer-events-none;
+    }
+  }
+
+  .service-card {
+    @apply glass-card p-8 flex flex-col hover:bg-white hover:shadow-2xl hover:shadow-rose-100/50 hover:-translate-y-2;
+    border: 1px solid rgba(226, 164, 164, 0.15);
+  }
+
+  .card-dot {
+    @apply w-2 h-2 rounded-full bg-[#E2A4A4] shadow-[0_0_10px_rgba(226,164,164,0.4)];
+  }
+
+  .input-field {
+    background: #FFF;
+    border: 1px solid #F0E6E6;
+    @apply w-full rounded-[0.5rem] px-8 py-5 text-slate-800 placeholder-slate-300 focus:outline-none focus:ring-4 focus:ring-rose-50/50 focus:border-[#E2A4A4] transition-all duration-700 shadow-sm;
+  }
+
+  .btn-med {
+    background: #2D2424;
+    @apply px-7 py-3 rounded-full text-[#FAF7F5] font-black uppercase tracking-[0.3em] text-[9px] shadow-md hover:bg-[#4A3E3E] hover:scale-105 active:scale-95 transition-all duration-1000;
+  }
+
+  .btn-med::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full;
+    transition: transform 1.2s ease-in-out;
+  }
+
+  .btn-med:hover::after {
+    @apply translate-x-full;
+  }
+
+  .text-shimmer {
+    background: linear-gradient(90deg, #2D2424 0%, #E2A4A4 50%, #2D2424 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 8s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; opacity: 0.5; }
+  50% { background-position: 0% center; opacity: 1; }
+  100% { background-position: 200% center; opacity: 0.5; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  33% { transform: translateY(-12px) rotate(0.1deg); }
+  66% { transform: translateY(-4px) rotate(-0.1deg); }
+}
+
+@keyframes orb-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.1; }
+  33% { transform: translate(40px, -20px) scale(1.1); opacity: 0.2; }
+  66% { transform: translate(-20px, 40px) scale(0.9); opacity: 0.1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px) scale(0.98); filter: blur(10px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.95); filter: brightness(1.5); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-med-in {
+  animation: slideUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-float { animation: float 14s ease-in-out infinite; }
+.animate-orb { animation: orb-slow 30s ease-in-out infinite; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 3px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { 
+  background: rgba(226, 164, 164, 0.1); 
+  @apply rounded-full hover:bg-[#E2A4A4]/20 transition-all duration-700;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
+.delay-5 { animation-delay: 1s; }
+
+.hover-lift {
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  @apply hover:-translate-y-2 hover:shadow-[0_40px_80px_rgba(74,62,62,0.08)];
+}
+
+/* Chat bubble specific animations with premium blur drift */
+@keyframes bubble-pop {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.94); 
+    filter: blur(12px) brightness(1.15); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+    filter: blur(0) brightness(1); 
+  }
+}
+.animate-msg-ai { animation: bubble-pop 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-msg-user { animation: bubble-pop 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.typing-dot {
+  width: 4px;
+  height: 4px;
+  @apply bg-[#E2A4A4] rounded-full;
+  animation: typing-bounce 1.6s infinite ease-in-out both;
+}
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.2; }
+  40% { transform: scale(1.2); opacity: 0.8; }
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+
+.glow-rose {
+  box-shadow: 0 0 60px rgba(226, 164, 164, 0.1);
+}
+
+.view-transition-container {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation: 0.4s ease-in-out both fade-out;
+}
+::view-transition-new(main-content) {
+  animation: 0.6s ease-in-out both fade-in;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; transform: scale(1.02); }
+}
+
+.academic-badge {
+  @apply px-4 py-1.5 bg-rose-50/50 border border-rose-100/50 rounded-full text-[9px] font-black uppercase tracking-[0.3em] text-[#E2A4A4] shadow-sm;
+}
